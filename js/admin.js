@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
-import { getFirestore, collection, doc, getDoc, getDocs, setDoc, deleteDoc, query, orderBy, getCountFromServer } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+import { getFirestore, collection, doc, getDoc, getDocs, setDoc, deleteDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-storage.js";
 
@@ -260,17 +260,13 @@ const renders={
  },
  dashboard:async()=>{
    $("dashboard").innerHTML=`<div class="stats">
-     <div class="stat"><small>Total Visitors</small><b id="visitorCount">—</b></div>
      <div class="stat"><small>CMS</small><b>Ready</b></div>
      <div class="stat"><small>Firebase</small><b>Connected</b></div>
+     <div class="stat"><small>Storage</small><b>Active</b></div>
      <div class="stat"><small>Footer</small><b>Locked</b></div>
    </div>
    <div class="panel"><h3>Welcome 👋</h3><p class="small">Manage JTEC NoteBot without editing the public HTML.</p>
    <button id="initialize" class="btn primary">Initialize / Repair Default Content</button></div>`;
-   try{
-     const c=await getCountFromServer(collection(db,"visitorEvents"));
-     $("visitorCount").textContent=c.data().count;
-   }catch(e){$("visitorCount").textContent="0";}
    $("initialize").onclick=async()=>{
      $("initialize").disabled=true;
      try{await seedDefaults();alert("Default content checked successfully.");}

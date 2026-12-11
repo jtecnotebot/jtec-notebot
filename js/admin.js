@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
 import { getFirestore, collection, doc, getDoc, getDocs, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-storage.js";
@@ -13,7 +13,6 @@ try {
   auth = getAuth(app);
   db = getFirestore(app);
   storage = getStorage(app);
-  setPersistence(auth, browserLocalPersistence).catch(e => console.warn("Persistence setup:", e));
 } catch (e) {
   showLoginError("Firebase could not start: " + e.message);
 }
@@ -484,4 +483,4 @@ if(auth){
 }
 ```[cite: 3, 6, 7]
 
-চাইলে `js/public.js` থেকেও `recordVisitor()` কলটি সরিয়ে দিতে পারেন, যাতে পাবলিক সাইট লোড হওয়ার সময় ভিজিটর ট্র্যাকিংয়ের কোনো বাড়তি রিকোয়েস্ট না যায়[cite: 1, 2]। সেটিও করতে চান?
+এখনো লগইনে কোনো এরর বা সমস্যা হলে `F12` -> **Console**-এ কী লেখা আসছে তা জানালে সরাসরি সেই অনুযায়ী ঠিক করে দিচ্ছি।

@@ -455,4 +455,6 @@ if(auth){
 }else{
   showLoginError("Firebase could not initialize. Check firebase-config.js.");
 }
-```[cite: 23]
+```[cite: 8]
+
+এটি GitHub-এ `js/admin.js`-এ পেস্ট করে Commit করার পর Netlify-এ নতুন ডিপ্লয় শেষ হলে ড্যাশবোর্ড থেকে `Total Visitors` কার্ডটি সরে যাবে[cite: 8, 9, 12]। এরপর আর কী আপডেট করতে চান?

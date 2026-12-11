@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JTEC NoteBot Web</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@import url('[https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap)');
 :root{--bg:#eef7ff;--text:#1f2937;--card:#fff;--blue:#2563eb;--muted:#64748b}
 *{box-sizing:border-box}body{margin:0;padding:24px 14px;min-height:100vh;background:var(--bg);color:var(--text);font-family:Poppins,sans-serif;transition:.25s}body.dark{--bg:#0b1220;--text:#e5e7eb;--card:#111827;--muted:#94a3b8}
 .container{max-width:1150px;margin:auto;text-align:center}.page{display:none}.page.active{display:block}
@@ -95,7 +95,7 @@ img{max-width:100%;height:auto}
 </style></head><body>
 <div id="userLoading" class="user-loading" aria-live="polite">
   <div class="user-loader">
-    <img class="user-loading-logo" src="https://lh3.googleusercontent.com/d/1XzH91F1w3KNrHbaL_L1g70nabutY4RgZ=w1000" alt="JTEC">
+    <img class="user-loading-logo" src="[https://lh3.googleusercontent.com/d/1XzH91F1w3KNrHbaL_L1g70nabutY4RgZ=w1000](https://lh3.googleusercontent.com/d/1XzH91F1w3KNrHbaL_L1g70nabutY4RgZ=w1000)" alt="JTEC">
     <div class="user-spinner"></div>
     <div class="user-loading-text">Loading JTEC NoteBot…</div>
     <div class="user-loading-sub">Please wait a moment</div>
@@ -114,23 +114,15 @@ img{max-width:100%;height:auto}
   }
 })();
 </script>
-<button id="theme" class="theme" type="button" aria-label="Toggle dark mode">🌙</button>
-<div id="mainPage" class="page active container"><img id="mainLogo" class="logo" src="https://lh3.googleusercontent.com/d/1XzH91F1w3KNrHbaL_L1g70nabutY4RgZ=w1000" alt="JTEC NoteBot Logo"><h1 id="siteTitle">JTEC NoteBot Web</h1><div id="homeCards" class="grid"></div><div id="socialLinks" class="social-links"></div><div id="bottomAd" class="ad-bottom"><a id="bottomAdLink" href="#" target="_blank" rel="noopener noreferrer"><img id="bottomAdImg" src="https://via.placeholder.com/728x90?text=728x90+Advertisement" alt="Advertisement"></a></div><footer>
-© 2022-<span id="copyrightYear"></span> JTEC NoteBot Web • Developed by Zawad Hossen (JTEC 1st Batch)
+<button id="theme" class="theme">🌙</button>
+<div id="mainPage" class="page active container"><img id="mainLogo" class="logo" src="[https://lh3.googleusercontent.com/d/1XzH91F1w3KNrHbaL_L1g70nabutY4RgZ=w1000](https://lh3.googleusercontent.com/d/1XzH91F1w3KNrHbaL_L1g70nabutY4RgZ=w1000)"><h1 id="siteTitle">JTEC NoteBot Web</h1><div id="homeCards" class="grid"></div><div id="socialLinks" class="social-links"></div><div id="bottomAd" class="ad-bottom"><a id="bottomAdLink" href="#" target="_blank"><img id="bottomAdImg" src="[https://via.placeholder.com/728x90?text=728x90+Advertisement](https://via.placeholder.com/728x90?text=728x90+Advertisement)"></a></div><footer>
+© 2022-<span id="yr"></span> JTEC NoteBot Web • Developed by Zawad Hossen (JTEC 1st Batch)
 <div style="margin-top:12px">
 <a href="./admin.html" class="admin-login-btn">🔐 Admin Login</a>
 </div>
 </footer></div>
-<div id="notesPage" class="page container"><div class="back" role="button" tabindex="0" onclick="showPage('mainPage')">← Back to Home</div><h2 style="color:#2563eb">Choose Level for Notes</h2><div id="notesList" class="level-grid"></div></div>
-<div id="otherNoteBotPage" class="page container"><div class="back" role="button" tabindex="0" onclick="showPage('mainPage')">← Back to Home</div><h2 style="color:#2563eb">Other NoteBot</h2><div id="otherList" class="circles"></div></div>
-<div id="sideAd" class="ad-side"><button class="close" type="button" aria-label="Close advertisement" onclick="this.parentElement.style.display='none'">×</button><a id="sideAdLink" href="#" target="_blank" rel="noopener noreferrer"><img id="sideAdImg" src="https://via.placeholder.com/300x250?text=300x250+Advertisement" alt="Side Advertisement"></a></div>
-<script>
-const t=document.getElementById('theme');
-function theme(){const d=localStorage.getItem('jtec-theme')==='dark';document.body.classList.toggle('dark',d);t.textContent=d?'☀️':'🌙'}
-t.onclick=()=>{localStorage.setItem('jtec-theme',document.body.classList.contains('dark')?'light':'dark');theme()};
-theme();
-const yr=document.getElementById('copyrightYear');
-if(yr) yr.textContent=new Date().getFullYear();
-</script>
+<div id="notesPage" class="page container"><div class="back" onclick="showPage('mainPage')">← Back to Home</div><h2 style="color:#2563eb">Choose Level for Notes</h2><div id="notesList" class="level-grid"></div></div>
+<div id="otherNoteBotPage" class="page container"><div class="back" onclick="showPage('mainPage')">← Back to Home</div><h2 style="color:#2563eb">Other NoteBot</h2><div id="otherList" class="circles"></div></div>
+<div id="sideAd" class="ad-side"><button class="close" onclick="this.parentElement.style.display='none'">×</button><a id="sideAdLink" href="#" target="_blank"><img id="sideAdImg" src="[https://via.placeholder.com/300x250?text=300x250+Advertisement](https://via.placeholder.com/300x250?text=300x250+Advertisement)"></a></div>
+<script>const t=document.getElementById('theme');function theme(){const d=localStorage.getItem('jtec-theme')==='dark';document.body.classList.toggle('dark',d);t.textContent=d?'☀️':'🌙'}t.onclick=()=>{localStorage.setItem('jtec-theme',document.body.classList.contains('dark')?'light':'dark');theme()};theme();document.getElementById('yr').textContent=new Date().getFullYear();</script>
 <script type="module" src="./js/public.js"></script></body></html>
-```[cite: 8]

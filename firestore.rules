@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /settings/{id} { allow read: if true; allow write: if request.auth != null; }
+    match /homepage/{id} { allow read: if true; allow write: if request.auth != null; }
+    match /notes/{id} { allow read: if true; allow write: if request.auth != null; }
+    match /otherNotebot/{id} { allow read: if true; allow write: if request.auth != null; }
+    match /socialLinks/{id} { allow read: if true; allow write: if request.auth != null; }
+    match /visitorStats/{day} {
+      allow read: if request.auth != null;
+      allow create: if request.resource.data.date == day
+        && request.resource.data.count is int
+        && request.resource.data.count >= 1;
+      allow update: if request.auth != null
+        && request.resource.data.date == day
+        && request.resource.data.count is int
+        && request.resource.data.count >= resource.data.count;
+      allow delete: if request.auth != null;
+    }
+    match /visitorEvents/{id} {
+      allow create: if request.resource.data.visitorId is string
+        && request.resource.data.dayKey is string
+        && request.resource.data.createdAt == request.time;
+      allow read: if request.auth != null;
+      allow update, delete: if false;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

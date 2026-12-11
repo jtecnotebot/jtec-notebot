@@ -1,12 +1,11 @@
-<!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JTEC NoteBot Web</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 :root{--bg:#eef7ff;--text:#1f2937;--card:#fff;--blue:#2563eb;--muted:#64748b}
 *{box-sizing:border-box}body{margin:0;padding:24px 14px;min-height:100vh;background:var(--bg);color:var(--text);font-family:Poppins,sans-serif;transition:.25s}body.dark{--bg:#0b1220;--text:#e5e7eb;--card:#111827;--muted:#94a3b8}
 .container{max-width:1150px;margin:auto;text-align:center}.page{display:none}.page.active{display:block}
-.user-loading{position:fixed;display:grid!important;inset:0;z-index:99999;background:var(--bg);display:grid;place-items:center;opacity:1;visibility:visible;transition:opacity .35s ease,visibility .35s ease}.user-loading.hide{opacity:0;visibility:hidden;pointer-events:none} body.loaded #mainPage{animation:pageIn .38s ease both}@keyframes pageIn{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:none}}.user-loader{text-align:center;padding:30px}.user-loading-logo{width:72px;height:72px;object-fit:contain;border-radius:50%;background:#fff;margin-bottom:16px;animation:userPulse 1.4s ease-in-out infinite}.user-spinner{width:44px;height:44px;margin:0 auto 15px;border:4px solid #bfdbfe;border-top-color:#2563eb;border-radius:50%;animation:userSpin .7s linear infinite}.user-loading-text{font-weight:700;color:var(--blue);font-size:14px}.user-loading-sub{margin-top:5px;color:var(--muted);font-size:12px}@keyframes userSpin{to{transform:rotate(360deg)}}@keyframes userPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.06);opacity:.82}}
+.user-loading{position:fixed;display:grid!important;inset:0;z-index:99999;background:var(--bg);place-items:center;opacity:1;visibility:visible;transition:opacity .35s ease,visibility .35s ease}.user-loading.hide{opacity:0;visibility:hidden;pointer-events:none} body.loaded #mainPage{animation:pageIn .38s ease both}@keyframes pageIn{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:none}}.user-loader{text-align:center;padding:30px}.user-loading-logo{width:72px;height:72px;object-fit:contain;border-radius:50%;background:#fff;margin-bottom:16px;animation:userPulse 1.4s ease-in-out infinite}.user-spinner{width:44px;height:44px;margin:0 auto 15px;border:4px solid #bfdbfe;border-top-color:#2563eb;border-radius:50%;animation:userSpin .7s linear infinite}.user-loading-text{font-weight:700;color:var(--blue);font-size:14px}.user-loading-sub{margin-top:5px;color:var(--muted);font-size:12px}@keyframes userSpin{to{transform:rotate(360deg)}}@keyframes userPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.06);opacity:.82}}
 .notice-bell{position:fixed;right:16px;top:16px;z-index:9998;width:46px;height:46px;border:0;border-radius:50%;background:var(--card);color:var(--text);box-shadow:0 8px 25px #0003;cursor:pointer;font-size:21px;transition:.2s}.notice-bell:hover{transform:translateY(-2px) scale(1.04)}.notice-dot{position:absolute;right:7px;top:7px;width:9px;height:9px;border-radius:50%;background:#ef4444;border:2px solid var(--card)}.notice-modal{position:fixed;inset:0;z-index:99999;background:#0007;display:none;place-items:center;padding:20px}.notice-modal.show{display:grid}.notice-card{position:relative;width:min(450px,100%);background:var(--card);color:var(--text);border-radius:20px;padding:28px;text-align:center;box-shadow:0 25px 80px #0005}.notice-icon{font-size:36px}.notice-card h3{color:var(--blue);margin:10px 0}.notice-card p{line-height:1.7;color:var(--muted);white-space:pre-wrap}.notice-card a{color:var(--blue);font-weight:700;text-decoration:none;padding:8px 14px;border:1px solid #bfdbfe;border-radius:10px}.notice-close{position:absolute;right:10px;top:10px;width:32px;height:32px;border:0;border-radius:50%;background:#0001;color:var(--text);font-size:22px;cursor:pointer}
 .theme{position:fixed;right:72px;top:15px;z-index:10;border:0;border-radius:999px;padding:10px 13px;background:var(--card);color:var(--text);box-shadow:0 7px 25px #0002;cursor:pointer}
 .logo{width:100px;height:100px;object-fit:contain;border-radius:50%;background:#fff;box-shadow:0 8px 25px #2563eb33;animation:float 5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px)}}
@@ -115,15 +114,23 @@ img{max-width:100%;height:auto}
   }
 })();
 </script>
-<button id="theme" class="theme">🌙</button>
-<div id="mainPage" class="page active container"><img id="mainLogo" class="logo" src="https://lh3.googleusercontent.com/d/1XzH91F1w3KNrHbaL_L1g70nabutY4RgZ=w1000"><h1 id="siteTitle">JTEC NoteBot Web</h1><div id="homeCards" class="grid"></div><div id="socialLinks" class="social-links"></div><div id="bottomAd" class="ad-bottom"><a id="bottomAdLink" href="#" target="_blank"><img id="bottomAdImg" src="https://via.placeholder.com/728x90?text=728x90+Advertisement"></a></div><footer>
-© 2022-<script>document.write(new Date().getFullYear())</script> JTEC NoteBot Web • Developed by Zawad Hossen (JTEC 1st Batch)
+<button id="theme" class="theme" type="button" aria-label="Toggle dark mode">🌙</button>
+<div id="mainPage" class="page active container"><img id="mainLogo" class="logo" src="https://lh3.googleusercontent.com/d/1XzH91F1w3KNrHbaL_L1g70nabutY4RgZ=w1000" alt="JTEC NoteBot Logo"><h1 id="siteTitle">JTEC NoteBot Web</h1><div id="homeCards" class="grid"></div><div id="socialLinks" class="social-links"></div><div id="bottomAd" class="ad-bottom"><a id="bottomAdLink" href="#" target="_blank" rel="noopener noreferrer"><img id="bottomAdImg" src="https://via.placeholder.com/728x90?text=728x90+Advertisement" alt="Advertisement"></a></div><footer>
+© 2022-<span id="copyrightYear"></span> JTEC NoteBot Web • Developed by Zawad Hossen (JTEC 1st Batch)
 <div style="margin-top:12px">
 <a href="./admin.html" class="admin-login-btn">🔐 Admin Login</a>
 </div>
 </footer></div>
-<div id="notesPage" class="page container"><div class="back" onclick="showPage('mainPage')">← Back to Home</div><h2 style="color:#2563eb">Choose Level for Notes</h2><div id="notesList" class="level-grid"></div></div>
-<div id="otherNoteBotPage" class="page container"><div class="back" onclick="showPage('mainPage')">← Back to Home</div><h2 style="color:#2563eb">Other NoteBot</h2><div id="otherList" class="circles"></div></div>
-<div id="sideAd" class="ad-side"><button class="close" onclick="this.parentElement.style.display='none'">×</button><a id="sideAdLink" href="#" target="_blank"><img id="sideAdImg" src="https://via.placeholder.com/300x250?text=300x250+Advertisement"></a></div>
-<script>const t=document.getElementById('theme');function theme(){const d=localStorage.getItem('jtec-theme')==='dark';document.body.classList.toggle('dark',d);t.textContent=d?'☀️':'🌙'}t.onclick=()=>{localStorage.setItem('jtec-theme',document.body.classList.contains('dark')?'light':'dark');theme()};theme();</script>
+<div id="notesPage" class="page container"><div class="back" role="button" tabindex="0" onclick="showPage('mainPage')">← Back to Home</div><h2 style="color:#2563eb">Choose Level for Notes</h2><div id="notesList" class="level-grid"></div></div>
+<div id="otherNoteBotPage" class="page container"><div class="back" role="button" tabindex="0" onclick="showPage('mainPage')">← Back to Home</div><h2 style="color:#2563eb">Other NoteBot</h2><div id="otherList" class="circles"></div></div>
+<div id="sideAd" class="ad-side"><button class="close" type="button" aria-label="Close advertisement" onclick="this.parentElement.style.display='none'">×</button><a id="sideAdLink" href="#" target="_blank" rel="noopener noreferrer"><img id="sideAdImg" src="https://via.placeholder.com/300x250?text=300x250+Advertisement" alt="Side Advertisement"></a></div>
+<script>
+const t=document.getElementById('theme');
+function theme(){const d=localStorage.getItem('jtec-theme')==='dark';document.body.classList.toggle('dark',d);t.textContent=d?'☀️':'🌙'}
+t.onclick=()=>{localStorage.setItem('jtec-theme',document.body.classList.contains('dark')?'light':'dark');theme()};
+theme();
+const yr=document.getElementById('copyrightYear');
+if(yr) yr.textContent=new Date().getFullYear();
+</script>
 <script type="module" src="./js/public.js"></script></body></html>
+```[cite: 8]

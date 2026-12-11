@@ -455,3 +455,4 @@ if(auth){
 }else{
   showLoginError("Firebase could not initialize. Check firebase-config.js.");
 }
+```[cite: 23]

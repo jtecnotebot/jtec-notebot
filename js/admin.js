@@ -1,20 +1,19 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
-import { getFirestore, collection, doc, getDoc, getDocs, setDoc, deleteDoc, query, orderBy, getCountFromServer } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+import { getFirestore, collection, doc, getDoc, getDocs, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
-import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-storage.js";
+import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-storage.js";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
 
 let app, auth, db, storage;
-let persistenceReady = Promise.resolve();
 try {
   app = initializeApp(firebaseConfig);
   auth = getAuth(app);
   db = getFirestore(app);
   storage = getStorage(app);
-  persistenceReady = setPersistence(auth,browserLocalPersistence).catch(e=>console.warn("Persistence setup:",e));
+  setPersistence(auth, browserLocalPersistence).catch(e => console.warn("Persistence setup:", e));
 } catch (e) {
   showLoginError("Firebase could not start: " + e.message);
 }
@@ -83,10 +82,8 @@ async function seedDefaults(){
 }
 
 async function readList(name){
-  try{
-    const snap=await getDocs(collection(db,name));
-    return snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.order??999)-(b.order??999));
-  }catch(e){ throw e; }
+  const snap=await getDocs(collection(db,name));
+  return snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.order??999)-(b.order??999));
 }
 
 function showApp(){
@@ -107,7 +104,14 @@ async function loadAdminProfile(){
   }catch(e){ $("user").textContent="Admin"; }
 }
 
+function setActiveNav(name){
+  document.querySelectorAll(".nav button").forEach(btn=>{
+    btn.classList.toggle("active",btn.dataset.page===name);
+  });
+}
+
 function showPage(name){
+  setActiveNav(name);
   document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
   const target=$(name);
   if(target) target.classList.remove("hidden");
@@ -118,14 +122,14 @@ function showPage(name){
     Promise.resolve().then(fn)
       .then(()=>$("appLoading")?.classList.remove("show"))
       .catch(e=>{
-        const target=$(name);
-        if(target) target.innerHTML=`<div class="panel"><h3>⚠️ Could not load this section</h3><p class="small">${esc(e.message||e)}</p></div>`;
+        const el=$(name);
+        if(el) el.innerHTML=`<div class="panel"><h3>⚠️ Could not load this section</h3><p class="small">${esc(e.message||e)}</p></div>`;
         showError("Could not load "+name+": "+(e.message||e));
         $("appLoading")?.classList.remove("show");
       });
   } else {
-    const target=$(name);
-    if(target) target.innerHTML=`<div class="panel"><h3>⚠️ Section not available</h3></div>`;
+    const el=$(name);
+    if(el) el.innerHTML=`<div class="panel"><h3>⚠️ Section not available</h3></div>`;
     $("appLoading")?.classList.remove("show");
   }
 }
@@ -209,7 +213,7 @@ const renders={
    <div class="grid2">
      <div><label>Status</label><select id="noticeOn"><option ${n.on!==false?"selected":""}>ON</option><option ${n.on===false?"selected":""}>OFF</option></select></div>
      <div><label>Title</label><input id="noticeTitle" value="${esc(n.title||"Announcement")}"></div>
-     <div class="full"><label>Message</label><textarea id="noticeText" rows="4" style="width:100%;padding:11px;border:1px solid #d5dce8;border-radius:10px;background:var(--card);color:var(--text);resize:vertical">${esc(n.text||"")}</textarea></div>
+     <div class="full"><label>Message</label><textarea id="noticeText" rows="4" style="resize:vertical">${esc(n.text||"")}</textarea></div>
      <div><label>Button Text (optional)</label><input id="noticeBtn" value="${esc(n.buttonText||"")}"></div>
      <div><label>Button Link (optional)</label><input id="noticeLink" value="${esc(n.buttonLink||"")}"></div>
    </div>
@@ -256,21 +260,17 @@ const renders={
    $("security").innerHTML=`<div class="panel"><h3>🔐 Admin Security</h3>
    <p class="small">Current Firebase account</p><div class="item"><b>${esc(u?.email||"Unknown")}</b></div>
    <p class="small">Firebase UID</p><div class="item" style="word-break:break-all">${esc(u?.uid||"Unknown")}</div>
-   <p class="hint">Current Firestore rules require authentication for CMS writes. For stronger production security, the rules can later be restricted to your exact Firebase UID.</p></div>`;
+   <p class="hint">Firestore rules restrict CMS writes to authenticated users.</p></div>`;
  },
  dashboard:async()=>{
    $("dashboard").innerHTML=`<div class="stats">
-     <div class="stat"><small>Total Visitors</small><b id="visitorCount">—</b></div>
      <div class="stat"><small>CMS</small><b>Ready</b></div>
      <div class="stat"><small>Firebase</small><b>Connected</b></div>
-     <div class="stat"><small>Footer</small><b>Locked</b></div>
+     <div class="stat"><small>Storage</small><b>Active</b></div>
+     <div class="stat"><small>Panel</small><b>Live</b></div>
    </div>
    <div class="panel"><h3>Welcome 👋</h3><p class="small">Manage JTEC NoteBot without editing the public HTML.</p>
    <button id="initialize" class="btn primary">Initialize / Repair Default Content</button></div>`;
-   try{
-     const c=await getCountFromServer(collection(db,"visitorEvents"));
-     $("visitorCount").textContent=c.data().count;
-   }catch(e){$("visitorCount").textContent="0";}
    $("initialize").onclick=async()=>{
      $("initialize").disabled=true;
      try{await seedDefaults();alert("Default content checked successfully.");}
@@ -314,12 +314,13 @@ const renders={
    ${adEditor("bottom","Bottom Ad — 728×90",a.bottom)}
    ${adEditor("side","Side Ad — 300×250",a.side)}
    <div class="panel"><button id="saveAds" class="btn primary">Save Ads</button></div>`;
+   document.querySelectorAll("[data-ad]").forEach(wireAdUpload);
    $("saveAds").onclick=async()=>{await setDoc(doc(db,"settings","ads"),{masterOn:$("masterAds").checked,bottom:getAd("bottom"),side:getAd("side")});alert("Ads saved.");};
  }
 };
 
 async function uploadImage(file){
-  if(!file) return "";
+  if(!file) throw new Error("Please select an image file first.");
   if(!file.type.startsWith("image/")) throw new Error("Please choose an image file.");
   if(file.size>5*1024*1024) throw new Error("Image must be smaller than 5 MB.");
   const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
@@ -340,7 +341,14 @@ function wireUpload(d){
   const file=d.querySelector("[data-upload]"), btn=d.querySelector(".upload-btn"), input=d.querySelector('[data-k="image"]'), img=d.querySelector("[data-preview]");
   const preview=()=>{img.src=input.value.trim();img.style.visibility=input.value.trim()?"visible":"hidden"};
   input?.addEventListener("input",preview);
-  btn?.addEventListener("click",async()=>{try{btn.disabled=true;btn.textContent="Uploading…";const url=await uploadImage(file.files[0]);input.value=url;preview();alert("Image uploaded.");}catch(e){showError(e.message)}finally{btn.disabled=false;btn.textContent="📤 Upload";}});
+  btn?.addEventListener("click",async()=>{
+    try{
+      btn.disabled=true;btn.textContent="Uploading…";
+      const url=await uploadImage(file?.files?.[0]);
+      input.value=url;preview();alert("Image uploaded.");
+    }catch(e){showError(e.message)}
+    finally{btn.disabled=false;btn.textContent="📤 Upload";}
+  });
 }
 function editorBase(col,x,fields){
   const id=x.id||("new_"+Date.now()+"_"+Math.random().toString(36).slice(2));
@@ -362,7 +370,7 @@ function cardEditor(x={id:"new_"+Date.now(),title:"",image:"",action:"coming",or
   const d=editorBase("homepage",x,`<div><label>Title</label><input data-k="title" value="${esc(x.title)}"></div>
   ${imageField("Card Image",x.image)}
   <div class="full"><label>Action: notes / other / coming / URL</label><input data-k="action" value="${esc(x.action)}"></div>`);
-wireUpload(d); return d;
+  wireUpload(d); return d;
 }
 function noteEditor(x={id:"new_"+Date.now(),title:"New Level",link:"",order:99,visible:true}){
   const d=editorBase("notes",x,`<div><label>Level Name</label><input data-k="title" value="${esc(x.title)}"></div>
@@ -382,8 +390,25 @@ function resourceEditor(col,x={id:"new_"+Date.now(),image:"",link:"",alt:"",orde
 }
 function adEditor(k,title,x={}){
   return `<div class="panel" data-ad="${k}"><div class="row"><h3>${title}</h3><label><input data-on type="checkbox" ${x.on!==false?"checked":""}> ON</label></div>
-  <label>Image URL</label><input data-img value="${esc(x.image||"")}">
-  <label>Click URL</label><input data-link value="${esc(x.link||"")}"></div>`;
+  <div class="upload-box" style="margin-top:10px"><label>Ad Image <span class="hint">URL or upload (max 5 MB)</span></label>
+  <div class="upload-row"><img class="preview-img" data-preview src="${esc(x.image||"")}" onerror="this.style.visibility='hidden'">
+  <input data-img value="${esc(x.image||"")}" placeholder="Paste Image URL">
+  <input data-upload type="file" accept="image/*">
+  <button type="button" class="btn muted upload-btn">📤 Upload</button></div></div>
+  <label style="margin-top:10px">Click URL</label><input data-link value="${esc(x.link||"")}" placeholder="https://..."></div>`;
+}
+function wireAdUpload(p){
+  const file=p.querySelector("[data-upload]"), btn=p.querySelector(".upload-btn"), input=p.querySelector("[data-img]"), img=p.querySelector("[data-preview]");
+  const preview=()=>{img.src=input.value.trim();img.style.visibility=input.value.trim()?"visible":"hidden"};
+  input?.addEventListener("input",preview);
+  btn?.addEventListener("click",async()=>{
+    try{
+      btn.disabled=true;btn.textContent="Uploading…";
+      const url=await uploadImage(file?.files?.[0]);
+      input.value=url;preview();alert("Ad image uploaded.");
+    }catch(e){showError(e.message)}
+    finally{btn.disabled=false;btn.textContent="📤 Upload";}
+  });
 }
 function getAd(k){const p=document.querySelector(`[data-ad="${k}"]`);return{on:p.querySelector("[data-on]").checked,image:p.querySelector("[data-img]").value.trim(),link:p.querySelector("[data-link]").value.trim()};}
 
@@ -429,9 +454,8 @@ mobileMenu?.addEventListener("click",()=>{sidebar?.classList.toggle("open");over
 overlay?.addEventListener("click",()=>{sidebar?.classList.remove("open");overlay?.classList.remove("show")});
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{
   sidebar?.classList.remove("open");overlay?.classList.remove("show");
+  showPage(b.dataset.page);
 }));
-
-document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 
 $("themeBtn").onclick=()=>{
   document.body.classList.toggle("dark");
@@ -444,7 +468,6 @@ if(auth){
     if(u){
       showApp();
       $("user").textContent = u.email || "";
-      // Never block authentication on Firestore/profile loading.
       loadAdminProfile().catch(()=>{});
       showPage("dashboard");
     }else{
@@ -459,3 +482,6 @@ if(auth){
 }else{
   showLoginError("Firebase could not initialize. Check firebase-config.js.");
 }
+```[cite: 3, 6, 7]
+
+চাইলে `js/public.js` থেকেও `recordVisitor()` কলটি সরিয়ে দিতে পারেন, যাতে পাবলিক সাইট লোড হওয়ার সময় ভিজিটর ট্র্যাকিংয়ের কোনো বাড়তি রিকোয়েস্ট না যায়[cite: 1, 2]। সেটিও করতে চান?

@@ -1,8 +1,8 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
-import { getFirestore, collection, doc, getDoc, getDocs, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+import { getFirestore, collection, doc, getDoc, getDocs, setDoc, deleteDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
-import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-storage.js";
+import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-storage.js";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
@@ -262,6 +262,7 @@ const renders={
    $("dashboard").innerHTML=`<div class="stats">
      <div class="stat"><small>CMS</small><b>Ready</b></div>
      <div class="stat"><small>Firebase</small><b>Connected</b></div>
+     <div class="stat"><small>Storage</small><b>Active</b></div>
      <div class="stat"><small>Footer</small><b>Locked</b></div>
    </div>
    <div class="panel"><h3>Welcome 👋</h3><p class="small">Manage JTEC NoteBot without editing the public HTML.</p>
@@ -424,8 +425,9 @@ mobileMenu?.addEventListener("click",()=>{sidebar?.classList.toggle("open");over
 overlay?.addEventListener("click",()=>{sidebar?.classList.remove("open");overlay?.classList.remove("show")});
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{
   sidebar?.classList.remove("open");overlay?.classList.remove("show");
-  showPage(b.dataset.page);
 }));
+
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 
 $("themeBtn").onclick=()=>{
   document.body.classList.toggle("dark");
@@ -438,6 +440,7 @@ if(auth){
     if(u){
       showApp();
       $("user").textContent = u.email || "";
+      // Never block authentication on Firestore/profile loading.
       loadAdminProfile().catch(()=>{});
       showPage("dashboard");
     }else{

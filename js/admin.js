@@ -258,11 +258,10 @@ const renders={
    <p class="small">Firebase UID</p><div class="item" style="word-break:break-all">${esc(u?.uid||"Unknown")}</div>
    <p class="hint">Current Firestore rules require authentication for CMS writes. For stronger production security, the rules can later be restricted to your exact Firebase UID.</p></div>`;
  },
- dashboard:async()=>{
+dashboard:async()=>{
    $("dashboard").innerHTML=`<div class="stats">
      <div class="stat"><small>CMS</small><b>Ready</b></div>
      <div class="stat"><small>Firebase</small><b>Connected</b></div>
-     <div class="stat"><small>Storage</small><b>Active</b></div>
      <div class="stat"><small>Footer</small><b>Locked</b></div>
    </div>
    <div class="panel"><h3>Welcome 👋</h3><p class="small">Manage JTEC NoteBot without editing the public HTML.</p>

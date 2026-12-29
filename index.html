@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="icon-512.png">  
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#f8f9fb">
+<title>JTEC NoteBot Web</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap');
+:root{--bg:#f4f5fb;--card:#fff;--text:#171c3d;--muted:#5d6386;--ink:#1f2a6b;--red:#c92f55;--gold:#f2b230;--line:#dfe1ee}
+body.dark{--bg:#0e1129;--card:#181c3d;--text:#eceefa;--muted:#a3a8ca;--line:#2d325c}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
+header{background:repeating-linear-gradient(90deg,#fff1 0 2px,transparent 2px 9px),repeating-linear-gradient(0deg,#fff1 0 2px,transparent 2px 9px),#1f2a6b;color:#fff;border-bottom:8px solid var(--gold);box-shadow:0 5px 0 var(--red)}
+.bar,main,footer{max-width:900px;margin:auto;padding:18px 16px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.bar img{width:60px;height:60px;border-radius:50%;background:#fff;object-fit:contain}
+h1{flex:1;margin:0;font-size:clamp(1.4rem,5vw,2.2rem);font-weight:800;min-width:180px}
+button{font:inherit;cursor:pointer}
+.tool{border:1px solid #fff6;background:none;color:#fff;border-radius:8px;padding:6px 12px}
+main{padding-top:30px;min-height:55vh}h2{font-weight:800}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;background:var(--card);color:inherit;border:1px solid var(--line);border-left:7px solid var(--ink);border-radius:6px 16px 16px 6px;padding:16px;text-decoration:none;font-weight:800;text-align:left;overflow-wrap:anywhere}
+.card:nth-child(3n+2){border-left-color:var(--red)}.card:nth-child(3n){border-left-color:var(--gold)}
+.card:hover{box-shadow:0 8px 20px #1f2a6b22}
+.card img{width:64px;height:64px;object-fit:contain}
+.row{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin:30px 0}
+.row img{width:56px;height:56px;border-radius:50%;background:#fff;object-fit:contain;padding:4px}
+.row.big img{width:120px;height:120px;padding:0;object-fit:cover}
+.ad{position:relative;max-width:728px;margin:24px auto;text-align:center}.ad img{max-width:100%;border-radius:10px}
+#sideAd{max-width:300px}
+.close{position:absolute;right:4px;top:4px;border:0;border-radius:50%;width:30px;height:30px;background:#000a;color:#fff}
+dialog{width:min(440px,92vw);background:var(--card);color:var(--text);border:0;border-top:8px solid var(--gold);border-radius:12px;padding:22px}
+dialog::backdrop{background:#0008}dialog p{white-space:pre-wrap}
+.btn{display:inline-block;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:8px 14px;margin-right:8px;text-decoration:none}
+footer{text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+
+/* lively background and cards */
+body{background:radial-gradient(circle at 0 20%,#7c5cff38,transparent 45%),radial-gradient(circle at 100% 45%,#ff5c8a33,transparent 45%),radial-gradient(circle at 20% 90%,#ffc53d40,transparent 45%),var(--bg);background-attachment:fixed;min-height:100vh}
+header{background:linear-gradient(120deg,#0b1f33,#0f4c75,#0e7c86,#0b1f33);background-size:300% 300%;animation:flow 14s ease infinite}
+@keyframes flow{50%{background-position:100% 50%}}
+.card{color:#fff;border:0;border-radius:18px;align-items:center;text-align:center;background:linear-gradient(145deg,#3949ab,#1f2a6b);box-shadow:0 10px 24px #1f2a6b40}
+.card:nth-child(3n+2){background:linear-gradient(145deg,#e0486f,#9c1f45)}
+.card:nth-child(3n){background:linear-gradient(145deg,#8e55d6,#4f2a86)}
+.card:hover{transform:translateY(-4px)}.card img{background:#fff;border-radius:50%;padding:8px;width:76px;height:76px}
+#headline{display:flex;align-items:center;background:#171c3d;color:#fff;overflow:hidden;white-space:nowrap}
+#headline b{background:#f2b230;color:#171c3d;padding:8px 12px;z-index:1}
+#headline div{flex:1;overflow:hidden}
+#headlineText{display:inline-block;padding-left:100%;animation:tick 20s linear infinite;text-decoration:none}
+#headline:hover #headlineText{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){header,#headlineText{animation:none}#headlineText{padding:0 12px;white-space:normal}}
+#headlineText a{color:#fff;margin-right:48px}
+/* light tiles so the 3D icons stand out */
+.card,.card:nth-child(n){background:var(--card);color:var(--text);border:1px solid var(--line);box-shadow:0 6px 16px #1f2a6b1f}
+.card img{background:none;border-radius:0;padding:0;width:88px;height:88px}
+/* clean white and grey look */
+body{--bg:#f8f9fb;--tile:#f0f2f5;background:var(--bg)}
+body.dark{--bg:#101215;--card:#181b20;--tile:#1c2026;--line:#2c3139;--text:#eef0f3;--muted:#9aa1ac}
+header{background:var(--card);color:var(--text);border-bottom:1px solid var(--line);box-shadow:none;animation:none}
+.tool{color:var(--text);border-color:var(--line)}
+h1{font-size:clamp(1.3rem,5vw,1.9rem)}
+.card,.card:nth-child(n){background:var(--tile);box-shadow:none;font-weight:500}
+.card:hover{border-color:var(--muted)}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.7}
+#sun{position:fixed;top:-60px;right:-60px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#fff3a0,#ffb020 55%,transparent 72%);pointer-events:none;z-index:49;animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{transform:scale(1.25);opacity:.7}}
+#weather{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:18px}
+#weather b{font-size:2rem}.wicon{font-size:2.8rem;display:inline-block}
+.spin{animation:spin 8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.bob{animation:bob 2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(6px)}}
+.drift{animation:drift 4s ease-in-out infinite}@keyframes drift{50%{transform:translateX(8px)}}
+.shake{animation:bob .5s infinite}
+@media(prefers-reduced-motion:reduce){.wicon{animation:none}}
+</style></head><body>
+<div id="headline" hidden><b>Headline</b><div><span id="headlineText"></span></div></div>
+<header><div class="bar"><img id="mainLogo" alt="JTEC" src="icon-512.png"><h1 id="siteTitle">JTEC NoteBot Web</h1><button id="noticeBell" class="tool" hidden>Notice</button><button id="install" class="tool" hidden>Install app</button><button id="theme" class="tool" aria-label="Switch dark or light mode">🌙</button></div></header>
+<main>
+<section id="mainPage" class="page"><div id="weather" hidden></div><div id="homeCards" class="grid"></div><div id="socialLinks" class="row"></div>
+<div id="bottomAd" class="ad" hidden><a id="bottomAdLink" target="_blank" rel="noopener"><img id="bottomAdImg" alt="Advertisement"></a></div>
+<div id="sideAd" class="ad" hidden><button class="close" aria-label="Close ad" onclick="this.parentElement.remove()">×</button><a id="sideAdLink" target="_blank" rel="noopener"><img id="sideAdImg" alt="Advertisement"></a></div></section>
+<section id="notesPage" class="page" hidden><a href="#mainPage">Back to home</a><h2>Choose your level</h2><div id="notesList" class="grid"></div></section>
+<section id="thesisPage" class="page" hidden><a href="#mainPage">Back to home</a><h2>Thesis &amp; Industrial Attachment</h2><div id="thesisList" class="grid"><p>Nothing has been added yet.</p></div></section>
+<section id="otherNoteBotPage" class="page" hidden><a href="#mainPage">Back to home</a><h2>Other NoteBot</h2><div id="otherList" class="row big"></div></section>
+</main>
+<dialog id="notice"><h3 id="noticeTitle"></h3><p id="noticeText"></p><a id="noticeLink" class="btn" target="_blank" rel="noopener"></a><form method="dialog" style="display:inline"><button class="btn">Close</button></form></dialog>
+<footer>© 2022-<span id="year"></span> JTEC NoteBot Web • Developed by Zawad Hossen (JTEC 1st Batch)<br><br><a href="./admin.html">Admin Login</a></footer>
+<script>
+const t=document.getElementById('theme');
+function theme(){const d=localStorage.getItem('jtec-theme')==='dark';document.body.classList.toggle('dark',d);t.textContent=d?'☀️':'🌙'}
+t.onclick=()=>{localStorage.setItem('jtec-theme',document.body.classList.contains('dark')?'light':'dark');theme()};theme();
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+<script>
+let installEvent;const ib=document.getElementById('install');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;ib.hidden=false});
+ib.onclick=()=>{installEvent.prompt();ib.hidden=true};
+addEventListener('appinstalled',()=>ib.hidden=true);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js');
+</script>
+<script type="module" src="./js/public.js"></script>
+<script type="module" src="./js/extras.js"></script></body></html>

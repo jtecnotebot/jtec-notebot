@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    match /settings/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /homepage/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /notes/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /thesis/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /otherNotebot/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /socialLinks/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /visitorStats/{day} {
+      allow read: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['date','count','updatedAt'])
+        && request.resource.data.date == day && request.resource.data.count == 1;
+      allow update: if request.resource.data.keys().hasOnly(['date','count','updatedAt'])
+        && request.resource.data.date == day
+        && request.resource.data.count == resource.data.count + 1;
+      allow delete: if isAdmin();
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
